@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R² Frames design studio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111418'/%3E%3Cpath d='M10 22V10h12M42 10h12v12M54 42v12H42M22 54H10V42' fill='none' stroke='%237d9bff' stroke-width='4'/%3E%3Ctext x='17' y='44' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='30' fill='%23F4F1EA'%3ER%3C/text%3E%3Ctext x='39' y='28' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='14' fill='%237d9bff'%3E2%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Responsive animated portfolio website for R2Frames design studio, driven by an editable content file. Poster fan, filterable work gallery, packages, process, FAQ, contact options and a brief builder. Deep blue and black with shutter page transitions.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#14327F;--line:#14327F;--bg:#F4F1EA;--fg:#111418;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d0f12;--fg:#F4F1EA;--card:#191d23;--line:#7d9bff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0f12;--fg:#F4F1EA;--card:#191d23;--line:#7d9bff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.5 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%;border-radius:18px}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:9;width:max-content;max-width:94%;margin:12px auto;background:#111418;color:#fff;border-radius:40px;padding:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-size:15px}
+nav a{padding:8px 14px;border-radius:30px;transition:.3s}nav a:hover,nav [aria-current]{background:var(--o)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+#ann{display:none;text-align:center;background:var(--o);color:#fff;padding:9px 5vw;font-weight:700}
+section{display:none;padding:6vh 0 0;min-height:75vh}section.on{display:block}
+.wrap{max-width:1180px;margin:auto;padding:0 5vw}
+h1,h2{text-align:center;letter-spacing:-.055em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(46px,11vw,150px)}h2{font-size:clamp(38px,8vw,100px);margin-bottom:26px}
+.w{display:inline-block;white-space:nowrap}.w i{display:inline-block;font-style:normal;animation:drop .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-.7em) rotate(25deg) scale(.4)}}
+.sub{text-align:center;max-width:32em;margin:20px auto;font-size:clamp(17px,2.4vw,20px)}
+.row{text-align:center}
+.btn{display:inline-block;border:0;border-radius:40px;background:var(--o);color:#fff;padding:14px 26px;font:700 17px 'Space Grotesk',sans-serif;cursor:pointer;margin:5px;transition:.3s}
+.btn:hover{transform:scale(1.07) rotate(-2deg)}.btn.k{background:#111418}
+.fr{position:absolute;width:110px;height:110px;top:5vh;left:4vw;color:var(--line);font:700 40px 'Space Grotesk',sans-serif;display:grid;place-items:center;border:10px solid;clip-path:polygon(0 0,33% 0,33% 12%,12% 12%,12% 33%,88% 33%,88% 12%,67% 12%,67% 0,100% 0,100% 33%,88% 33%,88% 67%,100% 67%,100% 100%,67% 100%,67% 88%,88% 88%,88% 67%,12% 67%,12% 88%,33% 88%,33% 100%,0 100%,0 67%,12% 67%,12% 33%,0 33%);animation:breathe 4s ease-in-out infinite}
+.fr+.fr{left:auto;right:4vw;top:30vh;animation-direction:reverse;animation-duration:6s}
+@keyframes breathe{50%{transform:scale(.85) rotate(12deg) translateY(-14px)}}
+#p-home{position:relative}
+.fan{--a:11deg;--w:clamp(120px,17vw,230px);position:relative;height:clamp(280px,36vw,480px);margin-top:30px}
+.fan img{position:absolute;left:50%;top:40px;width:var(--w);margin-left:calc(var(--w)/-2);transform-origin:50% 260%;transform:rotate(calc(var(--i)*var(--a)));box-shadow:0 20px 40px #0005;transition:translate .4s,scale .4s}
+.on .fan img{animation:fan 1.3s .3s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes fan{from{transform:rotate(0) translateY(200px);opacity:0}}
+.fan img:hover{translate:0 -40px;scale:1.12;z-index:5}
+.strip{background:#111418;padding:16px 0;overflow:hidden;transform:rotate(-2deg) scale(1.04)}
+.run{display:flex;gap:12px;width:max-content;animation:run 30s linear infinite}
+.run img{width:clamp(80px,10vw,130px);flex:none}.run+.run{margin-top:12px;animation-direction:reverse}
+@keyframes run{to{transform:translateX(calc(-50% - 6px))}}
+.bento{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:50px auto}
+.b{background:var(--card);border-radius:30px;padding:28px;position:relative;min-height:200px;transition:transform .2s}
+.b.dk{background:#111418;color:#fff}.b.hl{background:var(--o);color:#fff}
+.b h3{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;line-height:1.1;margin-bottom:8px}
+.price{font-size:clamp(40px,5.5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:14px 0 18px}.tl{opacity:.75}.b ul{padding-left:20px}.b.pkg{display:flex;flex-direction:column}.b.pkg ul{flex:1}.b.pkg .btn{margin:24px 0 0;width:100%;text-align:center}.b.hl .btn{background:#fff;color:#14327F}
+.note{max-width:640px;margin:0 auto;opacity:.75;font-size:15px;text-align:center}.sm{position:absolute;top:8px;left:8px;background:#111418;color:#fff;font-size:12px;padding:3px 9px;border-radius:10px}
+.chips{text-align:center;margin-bottom:24px}.chip{border:2px solid var(--line);background:none;color:var(--fg);border-radius:30px;padding:8px 18px;font:700 15px 'Space Grotesk',sans-serif;margin:4px;cursor:pointer;transition:.3s}
+.chip.on,.chip:hover{background:var(--o);border-color:var(--o);color:#fff}
+.gal{columns:3 220px;column-gap:16px}
+.gal button{position:relative;display:block;width:100%;margin-bottom:16px;border:0;padding:0;background:none;cursor:zoom-in;break-inside:avoid;overflow:hidden;border-radius:18px;transition:transform .2s}
+.gal img{width:100%;transition:transform .6s}.gal button:hover img{transform:scale(1.1) rotate(2deg)}
+.step{position:sticky;top:100px;margin:0 auto 26px;max-width:760px;min-height:200px;border-radius:30px;padding:clamp(24px,5vw,40px);background:var(--card);box-shadow:0 -8px 30px #0002}
+.step:nth-of-type(even){background:var(--o);color:#fff}.step:nth-of-type(2){top:125px}.step:nth-of-type(3){top:150px}.step:nth-of-type(4){top:175px}
+.step h3{font-size:clamp(26px,5vw,48px);letter-spacing:-.04em;line-height:1.1;margin-bottom:10px}
+.faq{max-width:760px;margin:70px auto 0}.faq h3{font-size:34px;margin-bottom:14px}
+details{background:var(--card);border-radius:18px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{margin-top:8px}
+.form{max-width:640px;background:var(--card);padding:clamp(20px,4vw,30px);border-radius:30px;margin:auto}
+label{display:block;font-weight:700;margin:14px 0 6px}
+select,textarea,input[type=text],input[type=password]{width:100%;padding:14px;font:inherit;background:var(--bg);color:var(--fg);border:0;border-radius:14px}
+#msg{margin-top:10px}.cts{text-align:center;margin-top:34px}
+.rv{font-size:22px;max-width:700px;margin:50px auto;text-align:center}
+footer{background:var(--o);color:#fff;text-align:center;padding:70px 5vw 50px;margin-top:80px;border-radius:50px 50px 0 0}
+footer h2{margin:0}footer .btn{background:#111418;margin-top:26px}footer small{display:block;margin-top:30px}footer small a{margin:0 8px;text-decoration:underline}
+#sh{position:fixed;inset:0;z-index:30;pointer-events:none;display:grid;place-items:center;color:#fff}
+#sh u{position:absolute;left:0;right:0;height:51%;background:var(--o);transition:transform .55s cubic-bezier(.8,0,.2,1)}
+#sh u:nth-child(1){top:0;transform:translateY(-101%)}#sh u:nth-child(2){bottom:0;transform:translateY(101%);background:#111418}
+#sh.go u{transform:none}
+#sh p{position:relative;width:clamp(120px,26vw,180px);aspect-ratio:1;display:grid;place-items:center;font-size:clamp(46px,11vw,76px);font-weight:700;opacity:0;transform:scale(2.5) rotate(-30deg);transition:.45s}
+#sh p:before{content:"";position:absolute;inset:0;border:9px solid #fff;clip-path:polygon(0 0,33% 0,33% 12%,12% 12%,12% 33%,88% 33%,88% 12%,67% 12%,67% 0,100% 0,100% 33%,88% 33%,88% 67%,100% 67%,100% 100%,67% 100%,67% 88%,88% 88%,88% 67%,12% 67%,12% 88%,33% 88%,33% 100%,0 100%,0 67%,12% 67%,12% 33%,0 33%)}
+#sh.go p{opacity:1;transform:none;transition-delay:.25s}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;pointer-events:none;z-index:20;border:3px solid var(--line);transition:transform .15s,width .25s,height .25s;opacity:0;clip-path:polygon(0 0,10px 0,10px 4px,calc(100% - 10px) 4px,calc(100% - 10px) 0,100% 0,100% 10px,calc(100% - 4px) 10px,calc(100% - 4px) calc(100% - 10px),100% calc(100% - 10px),100% 100%,calc(100% - 10px) 100%,calc(100% - 10px) calc(100% - 4px),10px calc(100% - 4px),10px 100%,0 100%,0 calc(100% - 10px),4px calc(100% - 10px),4px 10px,0 10px)}
+dialog{border:0;background:none;margin:auto;padding:0;max-width:94vw;color:#fff;text-align:center}dialog img{max-height:76vh;width:auto;max-width:100%;margin:auto}dialog::backdrop{background:#000e}
+dialog h3{margin:12px 0 4px}dialog p{max-width:520px;margin:auto}dialog dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;max-width:340px;margin:14px auto;text-align:left}dialog dt{font-weight:700}dialog dd{margin:0;opacity:.8}dialog .btn{margin-top:6px}dialog .x{position:absolute;top:-8px;right:-4px;z-index:2;border:0;border-radius:50%;width:44px;height:44px;font-size:24px;background:var(--o);color:#fff}
+.ap{background:var(--card);border-radius:24px;padding:20px 24px;margin:0 auto 18px;max-width:760px}.ap h3{font-size:28px;margin-bottom:6px}.ap details{background:var(--bg);border-radius:14px;padding:12px 14px;margin:10px 0}.ap summary{font-weight:700}
+.ih{display:flex;justify-content:flex-end;gap:6px;margin:8px 0}.ih button{border:0;border-radius:10px;padding:6px 12px;background:var(--o);color:#fff;font:700 14px 'Space Grotesk',sans-serif;cursor:pointer}.pv{width:110px;border-radius:12px;margin:6px 0}.ck{display:flex;gap:8px;align-items:center;font-weight:400}
+.bar{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:8;max-width:760px;margin:20px auto;background:#111418;color:#fff;border-radius:30px;padding:8px;text-align:center}.bar .btn{padding:9px 16px;font-size:14px;margin:3px}.bar div{font-size:14px}
+@media(max-width:1024px){.fr{display:none}}
+@media(max-width:600px){body{font-size:16px}nav{font-size:13px;padding:5px}nav a{padding:7px 10px}
+.fan{--a:9deg;--w:36vw;height:70vw}.fan img:nth-child(1),.fan img:nth-child(7){display:none}
+.step{position:static;min-height:0}.bento{margin:34px auto}.gal{columns:2 130px;column-gap:10px}.gal button{margin-bottom:10px}
+footer{border-radius:30px 30px 0 0}.btn{padding:13px 22px}.strip{padding:12px 0}.run img{border-radius:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition:none!important}}
+</style></head><body>
+<div id="ann" role="status"></div>
+<nav id="nv"></nav>
+<main>
+<section id="p-home"><div class="fr" aria-hidden="true">R²</div><div class="fr" aria-hidden="true">R²</div><div class="wrap"><h1 id="hl"></h1><p class="sub" id="tg"></p><div class="row"><a class="btn" href="#order">Start an order</a><a class="btn k" href="#work">See the work</a></div></div>
+<div class="fan" id="fan"></div><div class="strip" aria-hidden="true"><div class="run" id="r1"></div><div class="run" id="r2"></div></div>
+<div class="wrap"><div class="bento" id="sv"></div><div id="rv"></div></div></section>
+<section id="p-work"><div class="wrap"><h2>Selected work</h2><p class="sub">Tap a poster to see it larger.</p><div class="chips" id="ch"></div><div class="gal" id="gal"></div></div></section>
+<section id="p-services"><div class="wrap"><h2>Pick your package</h2><p class="sub">We confirm the price before any work begins. No hidden charges.</p><div class="bento" id="pk"></div><p class="note" id="pn"></p></div></section>
+<section id="p-process"><div class="wrap"><h2>How an order goes</h2><div id="st"></div><div class="faq" id="fq"></div></div></section>
+<section id="p-order"><div class="wrap"><h2>Tell us your idea</h2><div class="form"><p id="pz" role="status" style="font-weight:700"></p>
+<label for="nm">Your name</label><input type="text" id="nm" maxlength="100" autocomplete="name"><label for="ct">Your WhatsApp, Instagram or email</label><input type="text" id="ct" maxlength="150"><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label for="s">What do you need?</label><select id="s"></select><label for="k">Package</label><select id="k"></select>
+<label for="d">Details</label><textarea id="d" rows="4" placeholder="Text, colours, date needed"></textarea>
+<div id="send" style="margin-top:14px"></div><p id="msg" role="status"></p></div><div class="cts" id="cts"></div></div></section>
+<section id="p-admin"><div class="wrap"><h2>Admin</h2><div id="ad"></div></div></section>
+</main>
+<footer><h2>Got an event coming?</h2><a class="btn" href="#order">Start an order</a><small id="ft"></small></footer>
+<div id="sh" aria-hidden="true"><u></u><u></u><p>R²</p></div><div id="cur" aria-hidden="true"></div>
+<dialog id="dg"><button class="x" aria-label="Close" onclick="dg.close()">×</button><img alt=""><h3></h3><p></p><dl></dl><button class="btn" id="dgo">Order something like this</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="content.js"></script>
+<script src="config.js"></script>
+<script>
+(async()=>{
+const cfg=window.R2_CONFIG||{},sb=cfg.url&&cfg.anonKey&&window.supabase?supabase.createClient(cfg.url,cfg.anonKey):null;
+if(sb){try{const r=await Promise.race([sb.from('site_content').select('data').eq('id',1).maybeSingle(),new Promise((_,j)=>setTimeout(j,4000))]);if(r.data&&r.data.data)Object.assign(SITE,r.data.data)}catch(x){}}
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],C=SITE.contact||{};
+const e=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const W=SITE.works.filter(w=>w.show!==false),open_=SITE.acceptingOrders!==false;
+document.title=SITE.name+' design studio';
+$('#nv').innerHTML=`<a href="#home"><b>${e(SITE.name)}</b></a><a href="#work">Work</a><a href="#services">Packages</a><a href="#process">Process</a><a href="#order">Order</a>`;
+$('#hl').textContent=SITE.headline;$('#tg').textContent=SITE.tagline;
+const bn=!open_?SITE.pausedMessage:SITE.announcement;if(bn){$('#ann').style.display='block';$('#ann').textContent=bn}
+const F=W.filter(w=>w.featured).slice(0,7);
+$('#fan').innerHTML=F.map((w,i)=>`<img style="--i:${i-(F.length-1)/2};z-index:${10-Math.abs(i-3)}" src="${e(w.image)}" alt="${e(w.title)}">`).join('');
+const strip=(a)=>[...a,...a].map(w=>`<img src="${e(w.image)}" alt="">`).join('');
+$('#r1').innerHTML=strip(W.slice(0,6));$('#r2').innerHTML=strip(W.slice(3).concat(W.slice(0,3)));
+$('#sv').innerHTML=SITE.services.map((s,i)=>`<div class="b ${i==1?'dk':''}"><h3>${e(s.title)}</h3><p>${e(s.text)}</p></div>`).join('');
+$('#rv').innerHTML=(SITE.reviews||[]).map(r=>`<p class="rv">“${e(r.text)}”<br><b>${e(r.name)}</b></p>`).join('');
+$('#pk').innerHTML=SITE.packages.map(p=>`<div class="b pkg ${p.highlight?'hl':''}"><h3>${e(p.name)}</h3><p class="tl">${e(p.tagline||'')}</p><p class="price">${p.price?e(p.price):'Ask for price'}</p><ul>${p.features.map(f=>`<li>${e(f)}</li>`).join('')}</ul><button class="btn" data-p="${e(p.name)}">Choose ${e(p.name)}</button></div>`).join('');
+$('#pn').textContent=SITE.packagesNote||'';
+$('#pk').onclick=ev=>{const p=ev.target.dataset.p;if(p){$('#k').value=p;location.hash='order'}};
+$('#st').innerHTML=SITE.process.map((s,i)=>`<div class="step"><h3>${i+1}. ${e(s.title)}</h3>${e(s.text)}</div>`).join('');
+$('#fq').innerHTML=SITE.faq.length?'<h3>Questions</h3>'+SITE.faq.map(f=>`<details><summary>${e(f.q)}</summary><p>${e(f.a)}</p></details>`).join(''):'';
+$('#s').innerHTML=SITE.services.map(s=>`<option>${e(s.title)}</option>`).join('');$('#k').innerHTML=SITE.packages.map(p=>`<option>${e(p.name)}</option>`).join('');
+const cats=['All',...new Set(W.map(w=>w.category).filter(Boolean))];
+function gal(c){$('#ch').innerHTML=cats.map(x=>`<button class="chip ${x==c?'on':''}" data-c="${e(x)}">${e(x)}</button>`).join('');
+$('#gal').innerHTML=W.map((w,i)=>c=='All'||w.category==c?`<button data-i="${i}"><img src="${e(w.image)}" alt="${e(w.title)}">${w.sample?'<span class="sm">Sample</span>':''}</button>`:'').join('');tilt()}
+$('#ch').onclick=ev=>{const c=ev.target.dataset.c;if(c)gal(c)};
+$('#gal').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const w=W[b.dataset.i],d=$('#dg');d.querySelector('img').src=w.image;d.querySelector('img').alt=w.title;d.querySelector('h3').textContent=w.title;d.querySelector('p').textContent=w.details||'';d.querySelector('dl').innerHTML=[['Category',w.category],['Client',w.client||(w.sample?'Sample':'')],['Year',w.year]].filter(r=>r[1]).map(r=>`<dt>${e(r[0])}</dt><dd>${e(r[1])}</dd>`).join('');d.dataset.cat=w.category||'';d.showModal()};
+$('#dgo').onclick=()=>{const o=[...$('#s').options],c=($('#dg').dataset.cat||'').toLowerCase().split(' ');for(const wd of c){const m=o.find(x=>wd&&x.text.toLowerCase().includes(wd));if(m){$('#s').value=m.text;break}}$('#dg').close();location.hash='order'};
+$('#dg').onclick=ev=>{if(ev.target.id=='dg')ev.target.close()};
+const ig=C.instagram&&'https://instagram.com/'+C.instagram.replace('@',''),wa=C.whatsapp&&'https://wa.me/'+C.whatsapp.replace(/\D/g,'');
+const L=[[ig,'Instagram'],[wa,'WhatsApp'],[C.email&&'mailto:'+C.email,'Email'],[C.phone&&'tel:'+C.phone,'Call']].filter(x=>x[0]);
+$('#cts').innerHTML=L.length?`<p>${e(C.replyTime||'')}</p>`+L.map(l=>`<a class="btn k" href="${e(l[0])}" target="_blank" rel="noopener">${l[1]}</a>`).join(''):'<p>Contact details will appear here soon.</p>';
+$('#ft').innerHTML=L.map(l=>`<a href="${e(l[0])}" target="_blank" rel="noopener">${l[1]}</a>`).join('')+`<br>© ${new Date().getFullYear()} ${e(SITE.name)}`;
+$('#pz').textContent=open_?'':SITE.pausedMessage;
+const brief=()=>`Hi ${SITE.name}! I need: ${$('#s').value}\nPackage: ${$('#k').value}\nDetails: ${$('#d').value}`;
+$('#send').innerHTML=(sb?'<button class="btn" id="bs">Send request</button>':'')+(wa?'<button class="btn" id="bw">Send on WhatsApp</button>':'')+(C.email?'<button class="btn" id="be">Send by email</button>':'')+'<button class="btn k" id="cp">Copy brief</button>';
+const go=u=>window.open(u,'_blank','noopener');
+if($('#bs')){if(!open_)$('#bs').disabled=true;$('#bs').onclick=async()=>{if($('#hp').value)return;const nm=$('#nm').value.trim(),ct=$('#ct').value.trim();if(!nm||ct.length<3){$('#msg').textContent='Please add your name and a way to reach you.';return}$('#bs').disabled=true;const{error}=await sb.from('enquiries').insert({name:nm,contact:ct,service:$('#s').value,package:$('#k').value,details:$('#d').value.slice(0,2000)});$('#msg').textContent=error?'Could not send. Please use WhatsApp or Instagram.':'Sent! '+(C.replyTime||'We will reply soon.');if(error)$('#bs').disabled=false}}
+if($('#bw'))$('#bw').onclick=()=>go(wa+'?text='+encodeURIComponent(brief()));
+if($('#be'))$('#be').onclick=()=>go('mailto:'+C.email+'?subject='+encodeURIComponent('Design order')+'&body='+encodeURIComponent(brief()));
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(brief());$('#msg').textContent='Copied. Paste it in a DM'+(ig?' on Instagram.':'.')}catch(x){$('#d').value=brief();$('#d').select();$('#msg').textContent='Copy the selected text, then send it in a DM.'}};
+all('h1,h2').forEach(el=>{let n=0;el.setAttribute('aria-label',el.textContent);el.innerHTML=el.textContent.split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>`<i style="animation-delay:${n++*.045+.15}s">${c}</i>`).join('')+'</span>').join(' ')});
+function show(){let id=location.hash.slice(1);if(!$('#p-'+id))id='home';all('section').forEach(s=>s.classList.toggle('on',s.id=='p-'+id));all('nav a').forEach(a=>a.hash=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+let t;addEventListener('hashchange',()=>{clearTimeout(t);$('#sh').classList.add('go');t=setTimeout(()=>{show();t=setTimeout(()=>$('#sh').classList.remove('go'),350)},600)});
+addEventListener('pointermove',ev=>{if(ev.pointerType!='mouse')return;const q=ev.target.closest('a,button,summary,.b,.step,.fan img');let x=ev.clientX-17,y=ev.clientY-17,w=34,g=34;if(q&&!ev.target.closest('dialog')){const r=q.getBoundingClientRect();x=r.left-7;y=r.top-7;w=r.width+14;g=r.height+14}$('#cur').style.cssText=`opacity:1;width:${w}px;height:${g}px;transform:translate(${x}px,${y}px)`});
+function tilt(){all('.b,.gal button').forEach(c=>{c.onpointermove=ev=>{if(ev.pointerType!='mouse')return;const r=c.getBoundingClientRect();c.style.transform=`perspective(600px) rotateY(${(ev.clientX-r.left-r.width/2)/18}deg) rotateX(${-(ev.clientY-r.top-r.height/2)/18}deg)`};c.onpointerleave=()=>c.style.transform=''})}
+gal('All');const AD=$('#ad');let DATA,OPEN='',TAB='c';
+const SCH=[['Site',[['name','Site name'],['headline','Headline'],['tagline','Tagline','area'],['announcement','Top banner text (optional)'],['acceptingOrders','Accepting orders','bool'],['pausedMessage','Message when orders are paused'],['packagesNote','Note under packages','area']]],
+['Contact',[['contact.instagram','Instagram handle'],['contact.whatsapp','WhatsApp number with country code'],['contact.email','Email'],['contact.phone','Phone'],['contact.replyTime','Reply time text']]]];
+const LST=[['works','Works (photos)',[['image','Photo','img'],['title','Title'],['category','Category'],['client','Client'],['year','Year'],['details','Details','area'],['featured','Show in home fan','bool'],['show','Visible on site','bool'],['sample','Mark as sample','bool']]],
+['services','Services',[['title','Title'],['text','Text','area']]],
+['packages','Packages',[['name','Name'],['tagline','Tagline'],['price','Price, e.g. ₹299'],['features','Features, one per line','lines'],['highlight','Highlight this package','bool']]],
+['process','Order steps',[['title','Title'],['text','Text','area']]],['faq','FAQ',[['q','Question'],['a','Answer','area']]],['reviews','Reviews (real ones only)',[['name','Customer name'],['text','Review','area']]]];
+const gv=p=>p.split('.').reduce((o,k)=>o?.[k],DATA),sv=(p,v)=>{const a=p.split('.');let o=DATA;a.slice(0,-1).forEach(k=>o=o[k]);o[a.at(-1)]=v};
+const fh=(p,l,t,v)=>{p=e(p);if(t=='bool')return `<label class="ck"><input type="checkbox" data-p="${p}" ${v?'checked':''}> ${e(l)}</label>`;
+if(t=='img')return `<label>${e(l)}</label><img class="pv" src="${e(v)}" alt=""><input type="file" accept="image/*" data-p="${p}">`;
+if(t=='area'||t=='lines')return `<label>${e(l)}</label><textarea rows="3" data-p="${p}" data-t="${t}">${e(t=='lines'?(v||[]).join('\n'):v)}</textarea>`;
+return `<label>${e(l)}</label><input type="text" data-p="${p}" value="${e(v)}">`};
+const say=m=>{const s=$('#st0');if(s)s.textContent=m};
+function draw(){let h=`<div class="chips"><button class="chip ${TAB=='c'?'on':''}" data-a="tab" data-k="c">Content</button><button class="chip ${TAB=='e'?'on':''}" data-a="tab" data-k="e">Enquiries</button><button class="chip" data-a="out">Log out</button></div>`;
+if(TAB=='e'){AD.innerHTML=h+'<div id="el" class="ap">Loading…</div>';return enq()}
+SCH.forEach(([t,f])=>h+=`<div class="ap"><h3>${t}</h3>${f.map(([k,l,ty])=>fh(k,l,ty,gv(k))).join('')}</div>`);
+LST.forEach(([k,t,f])=>{h+=`<div class="ap"><h3>${t}</h3>`+(DATA[k]||[]).map((it,i)=>`<details ${OPEN==k+i?'open':''}><summary>${i+1}. ${e(it.title||it.name||it.q||'New item')}</summary><div class="ih">${['up','dn','del'].map(a=>`<button data-a="${a}" data-k="${k}" data-i="${i}">${{up:'↑',dn:'↓',del:'Remove'}[a]}</button>`).join('')}</div>${f.map(([fk,l,ty])=>fh(k+'.'+i+'.'+fk,l,ty,it[fk])).join('')}</details>`).join('')+`<button class="btn k" data-a="add" data-k="${k}">+ Add</button></div>`});
+AD.innerHTML=h+`<div class="bar"><div id="st0" role="status"></div><button class="btn" data-a="save">Save to live site</button><button class="btn k" data-a="dl">Download backup</button></div>`}
+async function enq(){const{data,error}=await sb.from('enquiries').select('*').order('created_at',{ascending:false}).limit(200),el=$('#el');if(!el)return;
+if(error){el.textContent='Could not load: '+error.message;return}
+el.innerHTML=data.length?data.map(r=>`<details ${r.done?'':'open'}><summary>${r.done?'✓ ':''}${e(r.name)} · ${e(r.service||'')} · ${new Date(r.created_at).toLocaleDateString()}</summary><p><b>Contact:</b> ${e(r.contact)}<br><b>Package:</b> ${e(r.package||'')}<br>${e(r.details||'')}</p><div class="ih"><button data-a="done" data-id="${r.id}" data-v="${r.done?0:1}">${r.done?'Mark open':'Mark done'}</button><button data-a="edel" data-id="${r.id}">Delete</button></div></details>`).join(''):'No enquiries yet.'}
+AD.oninput=ev=>{const t=ev.target,p=t.dataset.p;if(!p||t.type=='file')return;sv(p,t.type=='checkbox'?t.checked:t.dataset.t=='lines'?t.value.split('\n').map(s=>s.trim()).filter(Boolean):t.value);say('Unsaved changes')};
+AD.onchange=ev=>{const t=ev.target;if(t.type!='file'||!t.files[0])return;const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+c.toBlob(async bl=>{say('Uploading photo…');const path=`works/${Date.now()}-${Math.random().toString(36).slice(2,7)}.jpg`,{error}=await sb.storage.from('site-images').upload(path,bl,{contentType:'image/jpeg'});if(error){say('Upload failed: '+error.message);return}
+const u=sb.storage.from('site-images').getPublicUrl(path).data.publicUrl;sv(t.dataset.p,u);t.previousElementSibling.src=u;say('Photo uploaded. Press Save.')},'image/jpeg',.82)};i.src=URL.createObjectURL(t.files[0])};
+AD.onclick=async ev=>{const b=ev.target.closest('button');if(!b||!b.dataset.a)return;const{a,k}=b.dataset,n=+b.dataset.i,L=DATA[k];
+const two=()=>{if(b.dataset.c!='1'){b.dataset.c='1';b.textContent='Tap again to confirm';return true}};
+if(a=='tab'){TAB=k;return draw()}if(a=='out'){await sb.auth.signOut();return gate()}
+if(a=='done'){await sb.from('enquiries').update({done:b.dataset.v=='1'}).eq('id',b.dataset.id);return enq()}
+if(a=='edel'){if(two())return;await sb.from('enquiries').delete().eq('id',b.dataset.id);return enq()}
+if(a=='del'){if(two())return;L.splice(n,1)}
+if(a=='add'){const o={};LST.find(x=>x[0]==k)[2].forEach(([f,,ty])=>o[f]=ty=='bool'?f=='show':ty=='lines'?[]:'');L.push(o);OPEN=k+(L.length-1)}
+if(a=='up'&&n>0){[L[n-1],L[n]]=[L[n],L[n-1]];OPEN=k+(n-1)}if(a=='dn'&&n<L.length-1){[L[n+1],L[n]]=[L[n],L[n+1]];OPEN=k+(n+1)}
+if(a=='save'){say('Saving…');const{error}=await sb.from('site_content').upsert({id:1,data:DATA,updated_at:new Date().toISOString()});say(error?'Could not save: '+error.message:'Saved. Your live site is updated.');return}
+if(a=='dl'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['const SITE = '+JSON.stringify(DATA,null,2)+';\n'],{type:'text/javascript'}));l.download='content-backup.js';l.click();return}
+const y=scrollY;draw();scrollTo(0,y)};
+async function gate(){DATA=JSON.parse(JSON.stringify(SITE));
+if(!sb){AD.innerHTML='<div class="form"><p>The backend is not connected yet. Add your Supabase URL and key in config.js (README step 4).</p></div>';return}
+const{data:{session}}=await sb.auth.getSession();if(session)return draw();
+AD.innerHTML='<div class="form"><label for="em">Admin email</label><input type="text" id="em" autocomplete="username"><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"><button class="btn" id="go">Log in</button><p id="pm" role="status"></p></div>';
+$('#go').onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error)$('#pm').textContent='Login failed: '+error.message;else gate()}}
+gate();
+show();
+})();
+</script></body></html>
